@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24391f">
+<title>Jordkalkyl – klimat & natur 2025–2175</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2eedf; --paper2:#e9e3cf; --card:#fbf9f1; --ink:#1f2a1b; --ink2:#55604c; --line:#d9d2b9;
+  --moss:#24391f; --moss2:#34512c; --leaf:#5b8c3a; --lichen:#a9b87a; --clay:#b5643c; --amber:#c8962e; --water:#3d7a8a;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(circle at 20% 0%,rgba(169,184,122,.18),transparent 45%),radial-gradient(circle at 100% 30%,rgba(61,122,138,.08),transparent 40%);
+  min-height:100vh;padding-bottom:calc(40px + env(safe-area-inset-bottom));font-size:15px;line-height:1.45}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--moss) 0%,var(--moss2) 60%,#3e5f2f 100%);color:#f3f0e2;
+  padding:calc(18px + env(safe-area-inset-top)) 0 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23f3f0e2' stroke-width='1.4'%3E%3Cpath d='M20 70c10-30 40-40 60-38-4 22-22 48-60 38z'/%3E%3Cpath d='M20 70c18-10 34-22 60-38'/%3E%3Cpath d='M78 112c4-18 20-26 34-26-2 14-14 30-34 26z'/%3E%3C/g%3E%3C/svg%3E");}
+.top{display:flex;align-items:center;gap:10px;position:relative}
+.logo{width:34px;height:34px;border-radius:50%;background:rgba(243,240,226,.12);display:grid;place-items:center}
+.top h1{font-size:20px;font-weight:700;letter-spacing:.2px}
+.top small{display:block;font-family:Inter,sans-serif;font-size:12px;opacity:.75;font-weight:500}
+.readout{margin-top:18px;position:relative}
+.readout .yr{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .t{font-family:Fraunces,serif;font-size:58px;font-weight:700;line-height:1.05}
+.big .se{font-size:14px;opacity:.85}
+.verdict{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(243,240,226,.14)}
+.verdict i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.peak{font-size:13px;opacity:.8;margin-top:8px}
+.yearrow{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:12px;opacity:.95}
+.yearrow input{flex:1}
+
+/* range */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--leaf) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--leaf)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--leaf);margin-top:-9px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--leaf);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hero input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--lichen) var(--p,50%),rgba(243,240,226,.25) var(--p,50%))}
+.hero input[type=range]::-moz-range-track{background:rgba(243,240,226,.25)}
+.hero input[type=range]::-moz-range-progress{background:var(--lichen)}
+.hero input[type=range]::-webkit-slider-thumb{border-color:var(--lichen);background:#f3f0e2}
+
+/* chips */
+.sect{margin-top:18px}
+.sect-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.sect-h h2{font-size:18px;font-weight:700}
+.sect-h span{font-size:12px;color:var(--ink2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:999px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--moss2);border-color:var(--moss2);color:#f3f0e2}
+.chip.preset.on{background:var(--leaf);border-color:var(--leaf)}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px -12px rgba(36,57,31,.35)}
+.chartcard{padding:12px 10px 10px}
+.chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 4px 6px}
+.chart-top .nm{font-weight:700;font-size:15px}
+.chart-top .ds{font-size:12px;color:var(--ink2)}
+.chart-top .val{text-align:right;font-family:Fraunces,serif;font-size:24px;font-weight:700;line-height:1.1}
+.chart-top .val small{display:block;font:500 11px Inter,sans-serif;color:var(--ink2)}
+canvas{width:100%;height:240px;display:block;pointer-events:none}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);padding:6px 6px 0;flex-wrap:wrap}
+.legend b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* metrics grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.m{position:relative;cursor:pointer;padding:12px 12px 11px;border-left:4px solid var(--leaf)}
+.m.s1{border-left-color:var(--amber)} .m.s2{border-left-color:var(--clay)} .m.sn{border-left-color:var(--water)}
+.m.sel{outline:2px solid var(--moss2);outline-offset:-1px}
+.m .h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);font-weight:600;line-height:1.2}
+.m .h em{font-style:normal;font-size:15px}
+.m .v{font-family:Fraunces,serif;font-weight:700;font-size:24px;margin-top:6px;line-height:1.1}
+.m .v small{font:600 12px Inter,sans-serif;color:var(--ink2);margin-left:3px}
+.m .d{font-size:11.5px;color:var(--ink2);margin-top:4px}
+.up{color:var(--leaf)} .dn{color:var(--clay)} .nt{color:var(--ink2)}
+
+/* controls */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:30px;height:30px;border-radius:10px;background:var(--paper2);display:grid;place-items:center;font-size:16px}
+summary .chev{margin-left:auto;transition:transform .2s;color:var(--ink2)}
+details[open] summary .chev{transform:rotate(180deg)}
+.ctl{padding:4px 16px 14px;border-top:1px dashed var(--line)}
+.row{padding-top:12px}
+.row .lb{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600}
+.row .lb output{font-variant-numeric:tabular-nums;color:var(--moss2);white-space:nowrap}
+.row .hint{font-size:11.5px;color:var(--ink2);margin-top:-2px}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btn{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--moss2);color:#f3f0e2;border-color:var(--moss2)}
+
+.pill{display:inline-block;font:700 10.5px Inter,sans-serif;padding:2px 8px;border-radius:999px;margin-top:6px;letter-spacing:.02em}
+.p0{background:#e3ecd3;color:#3f6e2a}.p1{background:#f4e6c4;color:#8a6414}.p2{background:#f3d9cb;color:#9a4a26}.pn{background:#dbe8ea;color:#2f6170}
+.m .ex{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.35;border-top:1px dashed var(--line);padding-top:6px}
+.how{display:grid;gap:10px}
+.how div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.how b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--moss2);color:#f3f0e2;display:grid;place-items:center;font-size:12px}
+.sum{list-style:none;display:grid;gap:9px}
+.sum li{display:flex;gap:10px;font-size:14px;line-height:1.4;align-items:flex-start}
+.sum li span:first-child{flex:none;font-size:17px;line-height:1.2}
+.sum li.s0{color:#2e5420}.sum li.s2{color:#8a3c1c}
+.pdesc{font-size:13px;color:var(--ink2);margin:4px 2px 0;min-height:18px}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:-4px}
+.chart-help{font-size:12.5px;color:var(--ink2);padding:0 4px 8px}
+.hsent{font-size:14px;opacity:.9;margin-top:4px;max-width:520px}
+.notes{font-size:12.5px;color:var(--ink2);line-height:1.55}
+.notes p+p{margin-top:8px}
+.notes h3{font-size:15px;color:var(--ink);margin-bottom:6px}
+.foot{text-align:center;font-size:11.5px;color:var(--ink2);margin-top:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f3f0e2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c4-5 8-8 12-10"/></svg></div>
+      <h1>Jordkalkyl<small>Klimat, natur & djurliv 2025–2175</small></h1>
+    </div>
+    <div class="readout">
+      <div class="yr" id="hYear">År 2100</div>
+      <div class="big"><span class="t" id="hTemp">+2,6 °C</span><span class="se" id="hSe">Sverige ≈ +4,4 °C</span></div>
+      <div class="hsent">varmare än före industrialiseringen (1800-talet). Idag är det ungefär +1,4 °C.</div>
+      <div class="verdict" id="hVerdict"><i></i><span></span></div>
+      <div class="peak" id="hPeak"></div>
+    </div>
+    <div class="yearrow" style="margin-bottom:-4px;opacity:.8">Dra för att välja år</div>
+    <div class="yearrow" style="margin-top:2px">
+      <span>2025</span>
+      <input type="range" id="year" min="2025" max="2175" step="1" value="2100" aria-label="Välj år">
+      <span>2175</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sect card">
+    <div class="how">
+      <div><b>1</b><span><strong>Välj en framtid</strong> nedan, eller ändra reglagen längre ner.</span></div>
+      <div><b>2</b><span><strong>Välj år</strong> med reglaget högst upp.</span></div>
+      <div><b>3</b><span><strong>Läs resultatet:</strong> grönt = bra, gult = oroande, rött = allvarligt.</span></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="sect-h"><h2>Välj en framtid</h2></div>
+    <div class="chips" id="presets"></div>
+    <div class="pdesc" id="pdesc"></div>
+  </section>
+
+  <section class="sect card">
+    <div class="sect-h" style="margin-top:0"><h2>Så ser världen ut år <span id="sYear">2100</span></h2></div>
+    <ul class="sum" id="sum"></ul>
+  </section>
+
+  <section class="sect">
+    <div class="chips" id="mchips"></div>
+    <div class="card chartcard" style="margin-top:6px">
+      <div class="chart-top">
+        <div><div class="nm" id="cName"></div><div class="ds" id="cDesc"></div></div>
+        <div class="val" id="cVal"></div>
+      </div>
+      <div class="chart-help" id="cHelp"></div>
+      <canvas id="cv"></canvas>
+      <div class="legend">
+        <span><b style="background:var(--leaf)"></b>Dina val</span>
+        <span><b style="background:repeating-linear-gradient(90deg,#8d8a78 0 5px,transparent 5px 8px)"></b>Om inget ändras</span>
+        <span id="legThr" style="display:none"><b style="background:var(--clay);opacity:.6"></b>1,5 / 2 °C</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="sect-h"><h2>Alla mått år <span id="gYear">2100</span></h2><span>Tryck på ett kort för diagram</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sect">
+    <div class="sect-h"><h2>Ändra själv</h2><span>Vad människan gör</span></div>
+    <div id="controls"></div>
+    <div class="btns">
+      <button class="btn" id="reset">Återställ</button>
+      <button class="btn pri" id="share">Kopiera länk</button>
+    </div>
+  </section>
+
+  <section class="sect card notes">
+    <h3>Bra att veta</h3>
+    <p><b>Det här är ingen spådom.</b> Appen visar hur saker hänger ihop: mer koldioxid ger varmare väder, surare hav och färre djur. Siffrorna är förenklade men ligger nära vad forskarna i FN:s klimatpanel (IPCC) räknar med.</p>
+    <p><b>Ju längre fram, desto osäkrare.</b> Efter år 2100 är siffrorna grova gissningar, särskilt för isarna och havsnivån.</p>
+    <p><b>Grön linje</b> i diagrammet visar dina val. <b>Grå streckad linje</b> visar vad som händer om världen fortsätter som idag.</p>
+  </section>
+  <div class="foot">Jordkalkyl · enkel HTML-fil · inga data lämnar enheten</div>
+</main>
+
+<script>
+(()=>{
+const Y0=2025,Y1=2175,N=Y1-Y0+1;
+const DEF={peak:2030,decl:1,cdr:0,ch4:0,aer:50,forest:0,prot:17,meat:0,fish:100,poll:0,pop:10.2,ecs:3,tip:100,icek:100};
+
+const PRESETS=[
+ {n:'Om inget ändras',d:'Världen fortsätter ungefär som idag. Utsläppen minskar långsamt.',p:{}},
+ {n:'Siktar på 1,5 °C',d:'Utsläppen minskar snabbt, metanet minskar och mycket skog planteras. Temperaturen går en tid över 1,5 °C och sjunker sedan.',p:{peak:2025,decl:7,cdr:8,ch4:-45,aer:70,forest:60,prot:30,meat:-30,fish:80,poll:-30}},
+ {n:'Siktar på 2 °C',d:'Tydliga minskningar, men långsammare än i 1,5-gradersfallet.',p:{peak:2027,decl:4,cdr:4,ch4:-30,aer:60,forest:30,prot:25,meat:-15,fish:90,poll:-15}},
+ {n:'Grön omställning',d:'Allt det bästa samtidigt: snabb utfasning av kol, olja och gas, halva planeten skyddas och skog återplanteras.',p:{peak:2025,decl:9,cdr:10,ch4:-55,aer:80,forest:100,prot:50,meat:-60,fish:50,poll:-60}},
+ {n:'Mer fossilt',d:'Utsläppen fortsätter öka till 2070, skogen huggs ner och haven överfiskas.',p:{peak:2070,decl:1,cdr:0,ch4:30,aer:30,forest:-60,prot:12,meat:30,fish:130,poll:30,pop:12}},
+ {n:'Otur med naturen',d:'Samma utsläpp som idag, men jorden visar sig vara känsligare än forskarna tror.',p:{ecs:4.5,tip:180,icek:180}},
+];
+
+const fmt=(v,d=0)=>Number(v).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+const pct=v=>(v>0?'+':v<0?'':'±')+fmt(v)+' %';
+const forestLbl=v=>v===0?'Som idag':v<0?'Mer avverkning':'Mer ny skog';
+
+const GROUPS=[
+ {t:'Energi & utsläpp',ic:'🏭',open:true,s:[
+  {k:'peak',n:'När slutar utsläppen öka?',min:2025,max:2080,step:1,f:v=>'År '+v,lo:'Nu',hi:'Mycket sent',h:'Det år då världens användning av kol, olja och gas når sin topp.'},
+  {k:'decl',n:'Hur snabbt minskar utsläppen sedan?',min:0,max:12,step:0.5,f:v=>fmt(v,1)+' % per år',lo:'Inte alls',hi:'Mycket snabbt',h:'7 % per år ungefär halverar utsläppen på 10 år.'},
+  {k:'cdr',n:'Suga ut CO₂ ur luften',min:0,max:20,step:0.5,f:v=>fmt(v,1)+' Gt/år',lo:'Ingenting',hi:'Väldigt mycket',h:'Maskiner och metoder som fångar in koldioxid. Byggs upp från 2030 till 2100. Världen släpper idag ut cirka 40 Gt per år.'},
+  {k:'ch4',n:'Metanutsläpp',min:-60,max:40,step:5,f:pct,lo:'Mindre',hi:'Mer',h:'Metan kommer från gas- och oljeläckor, soptippar och kor. Det värmer kraftigt men försvinner snabbt ur luften.'},
+  {k:'aer',n:'Renare luft',min:0,max:100,step:5,f:v=>fmt(v)+' % mindre sot',lo:'Ingen minskning',hi:'Allt sot borta',h:'Mindre sot och svavel är bra för hälsa och natur. Men smutsig luft kyler jorden lite, så renare luft gör det något varmare.'},
+ ]},
+ {t:'Natur & mat',ic:'🌳',open:true,s:[
+  {k:'forest',n:'Skog',min:-100,max:100,step:5,f:forestLbl,lo:'Huggs ner',hi:'Planteras',h:'Idag försvinner skog varje år. Längst till höger växer skogen i stället.'},
+  {k:'prot',n:'Skyddad natur',min:10,max:50,step:1,f:v=>fmt(v)+' % av jorden',lo:'Lite',hi:'Halva jorden',h:'Idag är cirka 17 % skyddat. FN:s mål är 30 %.'},
+  {k:'meat',n:'Hur mycket kött vi äter',min:-80,max:50,step:5,f:pct,lo:'Mycket mindre',hi:'Mer',h:'Kött kräver mycket mark och ger metan.'},
+  {k:'fish',n:'Hur mycket vi fiskar',min:0,max:150,step:5,f:v=>fmt(v)+' % av idag',lo:'Inget fiske',hi:'Mer än idag',h:'100 % betyder samma fiske som idag.'},
+  {k:'poll',n:'Gifter, plast & gödsel',min:-80,max:50,step:5,f:pct,lo:'Mindre',hi:'Mer',h:'Föroreningar i mark, sjöar och hav.'},
+ ]},
+ {t:'Antal människor',ic:'👥',s:[
+  {k:'pop',n:'Människor år 2100',min:7,max:13,step:0.1,f:v=>fmt(v,1)+' miljarder',lo:'7 mdr',hi:'13 mdr',h:'Idag 8,2 miljarder. FN räknar med cirka 10,2 miljarder.'},
+ ]},
+ {t:'Avancerat: hur känslig är jorden?',ic:'🌍',s:[
+  {k:'ecs',n:'Klimatkänslighet',min:2,max:5,step:0.1,f:v=>fmt(v,1)+' °C',lo:'Tålig',hi:'Känslig',h:'Hur mycket varmare det blir om koldioxiden fördubblas. Forskarnas bästa gissning är 3 °C. Detta kan vi inte påverka – det är en osäkerhet.'},
+  {k:'tip',n:'Självförstärkande effekter',min:0,max:200,step:10,f:v=>fmt(v)+' %',lo:'Svaga',hi:'Starka',h:'Tinande permafrost och döende skog som släpper ut ännu mer koldioxid. 100 % = forskarnas bästa gissning.'},
+  {k:'icek',n:'Hur snabbt isarna smälter',min:0,max:200,step:10,f:v=>fmt(v)+' %',lo:'Långsamt',hi:'Snabbt',h:'Grönlands och Antarktis isar styr hur mycket havet stiger. 100 % = bästa gissning.'},
+ ]},
+];
+
+// sev: [gräns1, gräns2, riktning] 1 = högre är bättre, -1 = lägre är bättre, 0 = neutral
+const METRICS=[
+ {k:'temp',n:'Temperatur',u:'°C',d:1,pre:true,ic:'🌡️',ds:'Hur mycket varmare än på 1800-talet',ex:'Över 1,5 °C blir skadorna mycket större. Över 2 °C allvarliga.',sev:[1.5,2,-1]},
+ {k:'ppm',n:'Koldioxid i luften',u:'ppm',d:0,ic:'🫧',ds:'Mängden CO₂ i luften',ex:'Var 280 före industrin. Mer koldioxid = varmare och surare hav.',sev:[430,500,-1]},
+ {k:'sea',n:'Havet stiger',u:'cm',d:0,ic:'🌊',ds:'Höjning sedan idag',ex:'Översvämmar kuster och städer. Fortsätter i hundratals år.',sev:[30,70,-1]},
+ {k:'ph',n:'Havets surhet (pH)',u:'',d:2,ic:'🧪',ds:'Lägre siffra = surare hav',ex:'Idag 8,05. Ju lägre, desto svårare för musslor, snäckor och koraller att bygga skal.',sev:[8.0,7.85,1]},
+ {k:'ice',n:'Is i Arktis på sommaren',u:'%',d:0,ic:'🧊',ds:'Jämfört med 1980-talet',ex:'Isbjörnar och sälar behöver isen. 0 % = isfritt hav på sommaren.',sev:[40,10,1]},
+ {k:'coral',n:'Korallrev',u:'%',d:0,ic:'🪸',ds:'Jämfört med idag',ex:'Reven är barnkammare för en fjärdedel av havets arter. Tål inte mycket värme.',sev:[60,20,1]},
+ {k:'bio',n:'Vilda djur',u:'',d:0,ic:'🦋',ds:'Antal djur (idag = 100)',ex:'Hur många vilda djur som finns kvar. 50 = hälften så många som idag.',sev:[90,60,1]},
+ {k:'threat',n:'Utrotningshotade arter',u:'%',d:0,ic:'⚠️',ds:'Andel av alla arter',ex:'Idag är ungefär var fjärde art hotad.',sev:[30,45,-1]},
+ {k:'forest',n:'Skog i världen',u:'mdr ha',d:2,ic:'🌲',ds:'Idag 4,06 miljarder hektar',ex:'Skog binder koldioxid och är hem för de flesta landdjur.',sev:[3.9,3.5,1]},
+ {k:'fish',n:'Fisk i haven',u:'',d:0,ic:'🐟',ds:'Mängd fisk (idag = 100)',ex:'Påverkas av hur mycket vi fiskar, varmare vatten och surare hav.',sev:[90,65,1]},
+ {k:'food',n:'Mat per person',u:'',d:0,ic:'🌾',ds:'Idag = 100',ex:'Under 100 = mindre mat per person än idag.',sev:[95,85,1]},
+ {k:'heat',n:'Värmeböljor',u:'gånger',d:1,ic:'🔥',ds:'Hur mycket oftare än på 1800-talet',ex:'En extrem värmebölja som förr kom vart 10:e år kommer så här mycket oftare.',sev:[4.5,6,-1]},
+ {k:'shift',n:'Djur & växter flyttar',u:'km',d:0,pre:true,ic:'🧭',ds:'Hur långt norrut klimatet flyttar',ex:'Arter som inte hinner flytta med riskerar att dö ut.',sev:[100,250,-1]},
+ {k:'season',n:'Växtsäsong i Sverige',u:'dagar',d:0,pre:true,ic:'🌱',ds:'Fler eller färre dagar än idag',ex:'Längre odlingssäsong, men också nya skadedjur och mildare vintrar.',sev:[0,0,0]},
+ {k:'pop',n:'Människor',u:'mdr',d:1,ic:'👥',ds:'Antal människor på jorden',ex:'Fler människor behöver mer mat och mark.',sev:[0,0,0]},
+];
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const HEAT=[[0,1],[1,2.8],[1.5,4.1],[2,5.6],[4,9.4],[6,13]];
+function heatF(T){if(T<=0)return 1;for(let i=1;i<HEAT.length;i++){const[a,fa]=HEAT[i-1],[b,fb]=HEAT[i];if(T<=b)return fa+(fb-fa)*(T-a)/(b-a);}return 13+(T-6)*1.8;}
+function popAt(y,P){if(y<=2100){const f=(y-2025)/75;return 8.2+(P-8.2)*(1-Math.pow(1-f,1.6));}return P*(1-0.12*(y-2100)/75);}
+
+function sim(p){
+  const o={};METRICS.forEach(m=>o[m.k]=new Float64Array(N));
+  o.net=new Float64Array(N);
+  let cum=0,ppm=425,sl=0,coral=100,bio=100,forest=4.06,fish=100,ch4e=0,E=37.4;
+  const sc=p.ecs/3, tcre=0.45*sc/1000, T0=1.35;
+  const ch4tot=(p.ch4+0.24*p.meat)/100; // jordbruket står för en stor del av metanet
+  for(let i=0;i<N;i++){
+    const y=Y0+i, yrs=i, ramp=Math.min(1,yrs/25);
+    if(i>0){ if(y<=p.peak)E*=1.005; else E*=(1-p.decl/100); }
+    ch4e+=(0.5*ch4tot*ramp*sc-ch4e)/12;
+    const aerE=0.5*(p.aer/100)*ramp*sc;
+    const T=T0+tcre*cum+ch4e+aerE;
+    const pop=popAt(y,p.pop);
+
+    // CO2-flöden
+    const cdr=y<2030?0:p.cdr*Math.min(1,(y-2030)/70);
+    const landT=4*(p.forest>=0?1-1.5*p.forest/100:1-p.forest/100);
+    const ph15=Math.min(1,yrs/15);
+    const land=4+(landT-4)*ph15;
+    const fb=(p.tip/100)*(0.8*Math.max(0,T-1.5)+1.5*Math.max(0,T-3));
+    const net=E+land-cdr+fb;
+
+    const pH=8.05-0.35*Math.log2(ppm/425);
+
+    // Havsnivå
+    const rate=4.5*Math.pow(Math.max(T,0.3)/1.35,1.1)+1.2*(p.icek/100)*Math.pow(Math.max(0,T-1.8),2)*(1+yrs/100);
+    // Koraller
+    const cT=100*Math.pow(clamp((2.1-T)/0.75),1.5)*clamp((pH-7.75)/0.3);
+    if(i>0){coral=cT<coral?coral+(cT-coral)*0.35:coral+Math.min(1.2,cT-coral);}
+    // Skog
+    if(i>0){
+      const dF=(p.forest>=0?-4.7+0.147*p.forest:-4.7+0.103*p.forest);
+      forest+=(-4.7+(dF+4.7)*ph15)/1000;
+      if(T>2.5)forest-=forest*0.0015*(p.tip/100)*(T-2.5);
+      forest=clamp(forest,0.5,4.9);
+    }
+    // Biologisk mångfald
+    if(i>0){
+      const habit=0.6*(1-p.forest/200)*(1+p.meat/200)*Math.sqrt(pop/8.2);
+      const clim=0.35*Math.pow(Math.max(0,T-1.0),1.6);
+      const poll=0.3*(1+p.poll/100)*(1-0.3*p.aer/100*ramp);
+      const fishP=0.15*p.fish/100;
+      const prot=0.9*(p.prot-17)/33*Math.min(1,yrs/20);
+      const r=-(habit+clim+poll+fishP)+prot;
+      bio=r<0?bio*(1+r/100):bio+r*(1-bio/130);
+      bio=clamp(bio,2,130);
+    }
+    // Fisk
+    const fEq=100*(1.5-0.5*p.fish/100)*Math.max(0.2,1-0.12*Math.max(0,T-1.35))*clamp((pH-7.6)/0.45,0.2,1);
+    if(i>0)fish+=(fEq-fish)*0.06;
+    // Mat
+    const tech=1+0.35*(1-Math.exp(-yrs/50));
+    const climF=Math.max(0.3,1-0.08*Math.max(0,T-1.35));
+    const food=100*tech*climF*(1-p.meat/250)/(pop/8.2);
+
+    o.temp[i]=T;o.ppm[i]=ppm;o.sea[i]=sl;o.ph[i]=pH;
+    o.ice[i]=clamp(60*(2.2-T)/0.85,0,100);
+    o.coral[i]=coral;o.bio[i]=bio;
+    o.threat[i]=clamp(28+0.55*(100-bio)+4*Math.max(0,T-1.35),5,95);
+    o.forest[i]=forest;o.fish[i]=fish;o.food[i]=food;
+    o.heat[i]=heatF(T);o.shift[i]=120*(T-T0);o.season[i]=8*1.7*(T-T0);o.pop[i]=pop;o.net[i]=net;
+
+    // uppdatera till nästa år
+    cum+=net;
+    ppm+=0.55*net/7.8-0.004*(ppm-300);
+    sl+=rate/10;
+  }
+  return o;
+}
+
+// ---------- state ----------
+let P={...DEF}, cur='temp', year=2100, S, R=sim(DEF);
+try{const h=location.hash.slice(1);if(h){const q=new URLSearchParams(h);for(const k in DEF)if(q.has(k))P[k]=+q.get(k);if(q.has('y'))year=+q.get('y');if(q.has('m'))cur=q.get('m');}
+  else{const s=JSON.parse(localStorage.getItem('jordkalkyl')||'null');if(s){Object.assign(P,s.P);year=s.year||year;cur=s.cur||cur;}}}catch(e){}
+if(!METRICS.some(m=>m.k===cur))cur='temp';
+
+const $=id=>document.getElementById(id);
+const idx=()=>year-Y0;
+const mOf=k=>METRICS.find(m=>m.k===k);
+function val(m,v,withUnit=true){
+  let s=(m.pre&&v>0?'+':'')+fmt(v,m.d);
+  if(!withUnit)return s;
+  return m.u==='×'?s+'×':m.u?s+' '+m.u:s;
+}
+function sev(m,v){const[a,b,dir]=m.sev;if(dir===0)return 'n';if(dir<0)return v<a?0:v<b?1:2;return v>a?0:v>b?1:2;}
+function setFill(inp){const p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--p',p+'%');}
+
+// ---------- build UI ----------
+const presetsEl=$('presets');
+PRESETS.forEach((pr,i)=>{const b=document.createElement('button');b.className='chip preset';b.textContent=pr.n;
+  b.onclick=()=>{P={...DEF,...pr.p};syncCtl();update();};presetsEl.appendChild(b);});
+
+const mchips=$('mchips');
+METRICS.forEach(m=>{const b=document.createElement('button');b.className='chip';b.dataset.k=m.k;b.textContent=m.ic+' '+m.n;
+  b.onclick=()=>{cur=m.k;update();};mchips.appendChild(b);});
+
+const ctlEl=$('controls');const inputs={};
+GROUPS.forEach(g=>{
+  const d=document.createElement('details');if(g.open)d.open=true;
+  d.innerHTML=`<summary><span class="ic">${g.ic}</span>${g.t}<span class="chev">▾</span></summary><div class="ctl"></div>`;
+  const c=d.querySelector('.ctl');
+  g.s.forEach(s=>{
+    const r=document.createElement('div');r.className='row';
+    r.innerHTML=`<div class="lb"><span>${s.n}</span><output></output></div><input type="range" min="${s.min}" max="${s.max}" step="${s.step}" aria-label="${s.n}"><div class="ends"><span>← ${s.lo}</span><span>${s.hi} →</span></div>${s.h?`<div class="hint" style="margin-top:4px">${s.h}</div>`:''}`;
+    const inp=r.querySelector('input'),out=r.querySelector('output');
+    inp.oninput=()=>{P[s.k]=+inp.value;out.textContent=s.f(P[s.k]);setFill(inp);update();};
+    inputs[s.k]={inp,out,s};c.appendChild(r);
+  });
+  ctlEl.appendChild(d);
+});
+function syncCtl(){for(const k in inputs){const{inp,out,s}=inputs[k];inp.value=P[k];out.textContent=s.f(P[k]);setFill(inp);}}
+
+const grid=$('grid');const cards={};
+METRICS.forEach(m=>{const e=document.createElement('div');e.className='card m';
+  e.innerHTML=`<div class="h"><em>${m.ic}</em>${m.n}</div><div class="v"></div><span class="pill"></span><div class="d"></div><div class="ex">${m.ex}</div>`;
+  e.onclick=()=>{cur=m.k;update();document.querySelector('.chartcard').scrollIntoView({behavior:'smooth',block:'center'});};
+  cards[m.k]=e;grid.appendChild(e);});
+
+const yr=$('year');
+yr.oninput=()=>{year=+yr.value;setFill(yr);render();};
+
+$('reset').onclick=()=>{P={...DEF};syncCtl();update();};
+$('share').onclick=async()=>{
+  const q=new URLSearchParams();for(const k in P)q.set(k,P[k]);q.set('y',year);q.set('m',cur);
+  const url=location.href.split('#')[0]+'#'+q.toString();
+  try{history.replaceState(null,'','#'+q.toString());}catch(e){}
+  try{await navigator.clipboard.writeText(url);$('share').textContent='Kopierad ✓';}catch(e){$('share').textContent='Länk i adressfältet';}
+  setTimeout(()=>$('share').textContent='Kopiera länk',1800);
+};
+
+// ---------- chart ----------
+const cv=$('cv');
+function niceTicks(lo,hi,n){const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=n)||10*mag;const t=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)t.push(+v.toFixed(10));return{t,st};}
+let geo=null;
+function draw(){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const m=mOf(cur),a=S[cur],r=R[cur];
+  let lo=Infinity,hi=-Infinity;for(let i=0;i<N;i++){lo=Math.min(lo,a[i],r[i]);hi=Math.max(hi,a[i],r[i]);}
+  if(cur==='temp'){lo=Math.min(lo,1.0);hi=Math.max(hi,2.2);}
+  if(hi-lo<1e-6){hi+=1;lo-=1;}
+  const pad=(hi-lo)*0.1;lo-=pad;hi+=pad;
+  if(['sea','ice','coral','bio','threat','fish','food','pop','forest'].includes(cur)&&lo<0)lo=0;
+  const L=46,Rp=10,Tp=10,B=24;
+  const x=i=>L+(W-L-Rp)*i/(N-1),y=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));
+  geo={L,Rp,W};
+  ctx.font='11px Inter,sans-serif';ctx.textBaseline='middle';
+  const{t,st}=niceTicks(lo,hi,5);const dd=st<0.1?2:st<1?1:0;
+  t.forEach(v=>{ctx.strokeStyle='#e3dcc4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(W-Rp,y(v));ctx.stroke();
+    ctx.fillStyle='#7a8270';ctx.textAlign='right';ctx.fillText(fmt(v,dd),L-6,y(v));});
+  ctx.textAlign='center';ctx.textBaseline='top';
+  for(let yy=2025;yy<=2175;yy+=25){const i=yy-Y0;ctx.fillStyle='#7a8270';ctx.fillText(yy,Math.min(Math.max(x(i),L+12),W-Rp-14),H-B+7);
+    ctx.strokeStyle='#ebe5d0';ctx.beginPath();ctx.moveTo(x(i),Tp);ctx.lineTo(x(i),H-B);ctx.stroke();}
+  // trösklar
+  if(cur==='temp'){[[1.5,'1,5 °C'],[2,'2 °C']].forEach(([v,l])=>{if(v<lo||v>hi)return;ctx.strokeStyle='rgba(181,100,60,.55)';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(W-Rp,y(v));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(181,100,60,.9)';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(l,L+4,y(v)-2);});}
+  // fyllning
+  const g=ctx.createLinearGradient(0,Tp,0,H-B);g.addColorStop(0,'rgba(91,140,58,.28)');g.addColorStop(1,'rgba(91,140,58,0)');
+  ctx.beginPath();ctx.moveTo(x(0),H-B);for(let i=0;i<N;i++)ctx.lineTo(x(i),y(a[i]));ctx.lineTo(x(N-1),H-B);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  // referens
+  ctx.strokeStyle='#8d8a78';ctx.lineWidth=1.6;ctx.setLineDash([5,3]);ctx.beginPath();for(let i=0;i<N;i++)i?ctx.lineTo(x(i),y(r[i])):ctx.moveTo(x(i),y(r[i]));ctx.stroke();ctx.setLineDash([]);
+  // scenario
+  ctx.strokeStyle='#3f6e2a';ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<N;i++)i?ctx.lineTo(x(i),y(a[i])):ctx.moveTo(x(i),y(a[i]));ctx.stroke();
+  // markör
+  const k=idx(),mx=x(k);
+  ctx.strokeStyle='rgba(36,57,31,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(mx,Tp);ctx.lineTo(mx,H-B);ctx.stroke();
+  ctx.fillStyle='#fbf9f1';ctx.strokeStyle='#8d8a78';ctx.lineWidth=2;ctx.beginPath();ctx.arc(mx,y(r[k]),3.5,0,7);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#3f6e2a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(mx,y(a[k]),5,0,7);ctx.fill();ctx.stroke();
+  // bubbla
+  const lbl=year+'';ctx.font='600 11px Inter,sans-serif';const tw=ctx.measureText(lbl).width+12;
+  let bx=Math.min(Math.max(mx-tw/2,L),W-Rp-tw);ctx.fillStyle='#24391f';
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,Tp,tw,18,9):ctx.rect(bx,Tp,tw,18);ctx.fill();
+  ctx.fillStyle='#f3f0e2';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lbl,bx+tw/2,Tp+9.5);
+}
+window.addEventListener('resize',()=>draw());
+
+// ---------- render ----------
+function render(){
+  const k=idx();
+  // hero
+  const T=S.temp[k];
+  $('hYear').textContent='År '+year;
+  $('gYear').textContent=year;
+  $('hTemp').textContent=(T>=0?'+':'')+fmt(T,1)+' °C';
+  $('hSe').textContent='Sverige ≈ '+(T>=0?'+':'')+fmt(T*1.7,1)+' °C';
+  const Tr=Math.round(T*10)/10;
+  const v=Tr<1.5?['Inom 1,5-gradersmålet','#a9b87a']:Tr<2?['Under 2 °C – Parisavtalets yttre gräns','#d9b65a']:Tr<3?['2 °C eller mer – allvarligt för naturen','#e08a5c']:['3 °C eller mer – mycket allvarligt','#e0604a'];
+  $('hVerdict').querySelector('span').textContent=v[0];$('hVerdict').querySelector('i').style.background=v[1];
+  let pk=0;for(let i=1;i<N;i++)if(S.temp[i]>S.temp[pk])pk=i;
+  let nz=-1;for(let i=0;i<N;i++)if(S.net[i]<=0){nz=i;break;}
+  $('hPeak').textContent='Varmast: +'+fmt(S.temp[pk],1)+' °C år '+(Y0+pk)+' · '+(nz>=0?'Utsläppen når noll år '+(Y0+nz):'Utsläppen når aldrig noll');
+  $('sYear').textContent=year;
+  // sammanfattning i klartext
+  const pi=PRESETS.findIndex(pr=>{const t={...DEF,...pr.p};return Object.keys(DEF).every(q=>Math.abs(t[q]-P[q])<1e-9);});
+  $('pdesc').textContent=pi>=0?PRESETS[pi].d:'Egen framtid – du har ändrat reglagen.';
+  const ch=(key,v)=>{const v0=S[key][0];return Math.round((v-v0)/v0*100);};
+  const L=[];const add=(ic,s,t)=>L.push(`<li class="s${s}"><span>${ic}</span><span>${t}</span></li>`);
+  add('🌡️',sev(mOf('temp'),T),`Det är <b>${fmt(T,1)} °C varmare</b> än på 1800-talet. ${Tr<1.5?'Parisavtalets mål på 1,5 °C klaras.':Tr<2?'Under 2 °C, men över 1,5 °C.':'Parisavtalets gräns på 2 °C är nådd eller passerad.'}`);
+  const sl=S.sea[k];add('🌊',sev(mOf('sea'),sl),k===0?'Havet har ännu inte hunnit stiga.':`Havet har stigit <b>${fmt(sl)} cm</b> sedan idag.`);
+  const bi=S.bio[k],bc=ch('bio',bi);add('🦋',sev(mOf('bio'),bi),Math.abs(bc)<2?'De vilda djuren är lika många som idag.':bc<0?`Det finns <b>${fmt(-bc)} % färre vilda djur</b> än idag.`:`Det finns <b>${fmt(bc)} % fler vilda djur</b> än idag.`);
+  const fi=S.fish[k],fc=ch('fish',fi);add('🐟',sev(mOf('fish'),fi),Math.abs(fc)<2?'Fisken i haven är lika mycket som idag.':fc<0?`Det finns <b>${fmt(-fc)} % mindre fisk</b> i haven.`:`Det finns <b>${fmt(fc)} % mer fisk</b> i haven.`);
+  const co=S.coral[k];add('🪸',sev(mOf('coral'),co),co<3?'<b>Korallreven är i stort sett borta.</b>':co>97?'Korallreven mår ungefär som idag.':`Bara <b>${fmt(co)} %</b> av dagens korallrev finns kvar.`);
+  const ic=S.ice[k];add('🧊',sev(mOf('ice'),ic),ic<1?'<b>Arktis är isfritt</b> på sommaren.':`Arktis har ${fmt(ic)} % av 1980-talets sommaris kvar.`);
+  const fo=S.food[k],foc=Math.round(fo-100);add('🌾',sev(mOf('food'),fo),Math.abs(foc)<3?'Maten per person räcker ungefär som idag.':foc<0?`Det finns <b>${fmt(-foc)} % mindre mat</b> per person.`:`Det finns ${fmt(foc)} % mer mat per person.`);
+  add('🌱','n',`I Sverige är växtsäsongen ${S.season[k]>=0?'<b>'+fmt(S.season[k])+' dagar längre</b>':'<b>'+fmt(-S.season[k])+' dagar kortare</b>'} än idag.`);
+  $('sum').innerHTML=L.join('');
+  // diagramhuvud
+  const m=mOf(cur);
+  $('cName').textContent=m.ic+' '+m.n;$('cDesc').textContent=m.ds;
+  $('cVal').innerHTML=val(m,S[cur][k])+`<small>Om inget ändras: ${val(m,R[cur][k])}</small>`;
+  $('cHelp').textContent=m.ex;
+  $('legThr').style.display=cur==='temp'?'':'none';
+  mchips.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));
+  // kort
+  const WORD=['Bra','Oroande','Allvarligt'];
+  METRICS.forEach(mm=>{
+    const e=cards[mm.k],vv=S[mm.k][k],s=sev(mm,vv);
+    e.className='card m '+(s==='n'?'sn':'s'+s)+(mm.k===cur?' sel':'');
+    e.querySelector('.v').innerHTML=val(mm,vv,false)+(mm.u?`<small>${mm.u}</small>`:'');
+    const p=e.querySelector('.pill');p.className='pill '+(s==='n'?'pn':'p'+s);p.textContent=s==='n'?'Info':WORD[s];
+    e.querySelector('.d').textContent=k===0?mm.ds:'Idag: '+val(mm,S[mm.k][0]);
+  });
+  draw();
+  try{localStorage.setItem('jordkalkyl',JSON.stringify({P,year,cur}));}catch(e){}
+}
+function update(){
+  S=sim(P);
+  presetsEl.querySelectorAll('.chip').forEach((b,i)=>{const t={...DEF,...PRESETS[i].p};b.classList.toggle('on',Object.keys(DEF).every(k=>Math.abs(t[k]-P[k])<1e-9));});
+  render();
+}
+
+yr.value=year;setFill(yr);syncCtl();update();
+})();
+</script>
+</body>
+</html>
